@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+     <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-90WQKBTXN3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-90WQKBTXN3');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Predicciones LaLiga EA Sports generadas por IA, ¿Qué IA es mejor?"/>
+
+  <!-- ═══════════════════════════════════════════════
+       EDITAR: número de jornada en el título
+  ═══════════════════════════════════════════════ -->
+  <title>Jornada 18 · LaLiga EA Sports · Uno X Dos IA</title>
+
+  <link rel="icon" href="/Imagenes/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─────────────────────────────────────────────
+       VARIABLES GLOBALES
+    ───────────────────────────────────────────── */
+    :root {
+      --accent:      #00c896;
+      --accent-dark: #00a87d;
+      --gold:        #f0c040;
+      --text:        #e8ecf0;
+      --muted:       #8fa3b8;
+      --card-bg:     rgba(10,28,10,0.80);
+      --card-border: rgba(255,255,255,0.09);
+      --radius:      12px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Outfit', sans-serif;
+
+      /* Colores por IA */
+      --chatgpt: #10a37f;
+      --gemini:  #4285f4;
+      --copilot: #7c3aed;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ─────────────────────────────────────────────
+       FONDO: CÉSPED DE CAMPO DE FÚTBOL
+    ───────────────────────────────────────────── */
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      min-height: 100vh;
+
+      /* Franjas horizontales de césped, alternando verde claro/oscuro */
+      background-color: #2d6a1f;
+      background-image:
+        repeating-linear-gradient(
+          180deg,
+          transparent           0px,
+          transparent           60px,
+          rgba(0,0,0,0.12)      60px,
+          rgba(0,0,0,0.12)      120px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent           0px,
+          transparent           200px,
+          rgba(255,255,255,0.02) 200px,
+          rgba(255,255,255,0.02) 201px
+        ),
+        linear-gradient(
+          160deg,
+          #3a8a24 0%,
+          #2f7a1c 30%,
+          #3a8a24 60%,
+          #276618 100%
+        );
+    }
+
+    /* ─────────────────────────────────────────────
+       HEADER
+    ───────────────────────────────────────────── */
+    header {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(180deg,rgba(13,27,42,0.98),rgba(13,27,42,0.85));
+      border-bottom: 1px solid rgba(0,200,150,0.2);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ─────────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────────── */
+    nav {
+      background: rgba(19,34,56,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 8px 20px;
+      position: relative;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+    }
+    .nav-hamburger {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; font-size: 1em; font-weight: 600;
+      padding: 10px 18px; border-radius: 8px; cursor: pointer;
+      font-family: var(--font-body); transition: background 0.2s;
+    }
+    .nav-hamburger:hover { background: rgba(255,255,255,0.12); }
+    .ham-icon { font-size: 1.3em; }
+    .ham-label { letter-spacing: 0.5px; }
+    .nav-menu {
+      display: none; flex-direction: column; gap: 4px; margin-top: 8px;
+      background: rgba(13,27,42,0.98); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 8px; position: absolute;
+      top: 100%; left: 50%; transform: translateX(-50%);
+      min-width: 220px; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 200;
+    }
+    .nav-menu.open { display: flex; }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px; padding: 11px 16px;
+      border-radius: 7px; text-decoration: none; font-size: 0.92em; font-weight: 600;
+      color: var(--muted); transition: all 0.2s; border: 1px solid transparent;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    .nav-link.active { color: var(--accent); background: rgba(0,200,150,0.1); border-color: rgba(0,200,150,0.25); }
+    .nav-emoji { font-size: 1.1em; }
+
+    /* ─────────────────────────────────────────────
+       HERO DE JORNADA
+    ───────────────────────────────────────────── */
+    .jornada-hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 48px 24px 32px;
+    }
+    .jornada-hero .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,200,150,0.1); border: 1px solid rgba(0,200,150,0.25);
+      border-radius: 50px; padding: 5px 16px;
+      font-size: 0.75em; font-weight: 700; color: var(--accent);
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .jornada-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8em, 7vw, 5em);
+      letter-spacing: 3px; color: #fff; line-height: 1; margin-bottom: 10px;
+    }
+    .jornada-hero h1 .num { color: var(--accent); }
+
+    /* ─────────────────────────────────────────────
+       PARTIDOS DEL DÍA
+    ───────────────────────────────────────────── */
+    .partidos-wrap {
+      position: relative; z-index: 1;
+      max-width: 760px; margin: 0 auto 40px; padding: 0 24px;
+    }
+    .partidos-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .partidos-card-header {
+      background: rgba(0,200,150,0.08); border-bottom: 1px solid rgba(0,200,150,0.15);
+      padding: 14px 20px; font-family: var(--font-display);
+      font-size: 1.3em; letter-spacing: 2px; color: var(--accent);
+    }
+    .partidos-dia-label {
+      padding: 10px 20px 4px;
+      font-size: 0.78em; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 1px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .partido-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); gap: 12px;
+    }
+    .partido-row:last-child { border-bottom: none; }
+    .partido-equipos { font-weight: 600; font-size: 0.95em; color: #fff; }
+    .partido-hora {
+      font-size: 0.8em; font-weight: 700; color: var(--muted);
+      background: rgba(255,255,255,0.06); border-radius: 6px; padding: 4px 10px; white-space: nowrap;
+    }
+
+    /* ─────────────────────────────────────────────
+       PREDICCIONES — 3 COLUMNAS
+    ───────────────────────────────────────────── */
+    .section-wrap {
+      position: relative; z-index: 1;
+      max-width: 1240px; margin: 0 auto; padding: 0 24px 40px;
+    }
+    .section-label {
+      font-family: var(--font-display); font-size: 1.6em;
+      letter-spacing: 2px; color: #fff; margin-bottom: 6px;
+    }
+    .section-sub { color: var(--muted); font-size: 0.88em; margin-bottom: 22px; }
+
+    .pred-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    @media (max-width: 900px) { .pred-grid { grid-template-columns: 1fr; } }
+
+    .pred-col {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .pred-col-header {
+      padding: 14px 18px; font-family: var(--font-display);
+      font-size: 1.3em; letter-spacing: 2px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pred-col.chatgpt .pred-col-header { background: rgba(16,163,127,0.12); color: #10a37f; border-bottom: 1px solid rgba(16,163,127,0.2); }
+    .pred-col.gemini  .pred-col-header { background: rgba(66,133,244,0.12); color: #4285f4; border-bottom: 1px solid rgba(66,133,244,0.2); }
+    .pred-col.copilot .pred-col-header { background: rgba(124,58,237,0.12); color: #7c3aed; border-bottom: 1px solid rgba(124,58,237,0.2); }
+
+    .pred-col-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+
+    .pred-match { padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .pred-match:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .pred-match-title {
+      font-size: 0.8em; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 7px;
+    }
+    .pred-winner {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 700; font-size: 0.95em; color: #fff; margin-bottom: 5px;
+    }
+    .pred-winner::before { content: '→'; color: var(--accent); font-weight: 900; }
+    .pred-prob { font-size: 0.78em; color: var(--muted); margin-bottom: 6px; }
+    .pred-text { font-size: 0.82em; color: #b0c8b0; line-height: 1.55; }
+
+    /* ─────────────────────────────────────────────
+       CONCLUSIÓN
+    ───────────────────────────────────────────── */
+    .conclusion-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: var(--radius); padding: 22px 24px;
+      font-size: 0.92em; line-height: 1.7; color: #c8d8c8;
+    }
+    .conclusion-card p + p { margin-top: 10px; }
+
+    /* ─────────────────────────────────────────────
+       RESULTADOS — GRID DE TABLAS
+    ───────────────────────────────────────────── */
+    .results-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    }
+    @media (max-width: 700px) { .results-grid { grid-template-columns: 1fr; } }
+
+    .result-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .result-card-venue {
+      font-size: 0.72em; font-weight: 600; color: var(--muted);
+      letter-spacing: 0.8px; text-transform: uppercase; padding: 10px 16px 0;
+    }
+
+    table.score-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .score-table thead tr { background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .score-table th {
+      padding: 9px 10px; font-size: 0.75em; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); text-align: center;
+    }
+    .score-table th:first-child { text-align: left; padding-left: 16px; }
+    .score-table td {
+      padding: 12px 10px; text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.04); color: var(--text); font-weight: 500;
+    }
+    .score-table td:first-child {
+      text-align: left; padding-left: 16px; font-weight: 700; color: #fff;
+    }
+    .col-total {
+      font-family: var(--font-display); font-size: 1.3em;
+      letter-spacing: 1px; color: var(--accent); font-weight: 900;
+    }
+    .score-table tr.winner td { background: rgba(0,200,150,0.07); }
+    .score-table tr.winner td:first-child { color: var(--accent); }
+    .score-table tr.draw td { background: rgba(240,192,64,0.06); }
+    .score-table tr.draw td:first-child { color: var(--gold); }
+
+    .result-card-note {
+      font-size: 0.74em; color: var(--muted);
+      padding: 7px 16px 11px; font-style: italic;
+    }
+
+    /* ─────────────────────────────────────────────
+       MARCADOR DE ACIERTOS
+    ───────────────────────────────────────────── */
+    .score-banner { display: flex; gap: 14px; flex-wrap: wrap; }
+    .score-chip {
+      flex: 1; min-width: 140px; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: var(--radius);
+      padding: 16px 20px; display: flex; align-items: center; gap: 14px;
+    }
+    .score-chip-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .score-chip-dot.chatgpt { background: #10a37f; }
+    .score-chip-dot.gemini  { background: #4285f4; }
+    .score-chip-dot.copilot { background: #7c3aed; }
+    .score-chip-name { font-size: 0.8em; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+    .score-chip-num { font-family: var(--font-display); font-size: 2em; letter-spacing: 1px; color: #fff; margin-left: auto; }
+    .score-chip-num span { font-size: 0.5em; color: var(--muted); letter-spacing: 0; }
+
+    /* ─────────────────────────────────────────────
+       DIVISOR Y VOLVER
+    ───────────────────────────────────────────── */
+    .divider {
+      position: relative; z-index: 1;
+      max-width: 1240px; margin: 0 auto 32px; padding: 0 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); text-decoration: none; font-weight: 700;
+      font-size: 0.88em; transition: gap 0.2s;
+    }
+    .back-link:hover { gap: 12px; }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    footer {
+      position: relative; z-index: 1;
+      background: rgba(13,27,42,0.92); border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center; padding: 20px; font-size: 0.78em; color: var(--muted); margin-top: 40px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .jornada-hero { padding: 32px 16px 24px; }
+      .section-wrap, .partidos-wrap { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (no tocar) -->
+  <header>
+    <a href="../../index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+      <div style="width:42px;height:42px;background:linear-gradient(135deg,#00c896,#00a87d);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3em;box-shadow:0 0 18px rgba(0,200,150,0.3);">⚽</div>
+      <div>
+        <span style="display:block;font-family:'Bebas Neue',sans-serif;font-size:1.5em;letter-spacing:2px;color:#fff;line-height:1;">UNO X DOS IA</span>
+        <small style="font-size:0.6em;color:#00c896;letter-spacing:1px;font-weight:500;">PREDICCIONES CON INTELIGENCIA ARTIFICIAL</small>
+      </div>
+    </a>
+  </header>
+
+  <!-- NAV (no tocar) -->
+  <nav aria-label="Navegación principal">
+    <button class="nav-hamburger" onclick="toggleNav()" aria-label="Abrir menú">
+      <span class="ham-icon">☰</span>
+      <span class="ham-label">Secciones</span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="../../index.html"       class="nav-link"><span class="nav-emoji">🏠</span> Inicio</a>
+      <a href="../../ACB.html"         class="nav-link"><span class="nav-emoji">🏀</span> Liga ACB</a>
+      <a href="../../NBA.html"         class="nav-link"><span class="nav-emoji">🏀</span> NBA</a>
+      <a href="../../LigaEsports.html" class="nav-link active"><span class="nav-emoji">⚽</span> Liga EA Sports</a>
+      <a href="../../Hypermotion.html" class="nav-link"><span class="nav-emoji">📈</span> Liga Hypermotion</a>
+      <a href="../../Loterias.html"    class="nav-link"><span class="nav-emoji">🎲</span> Loterías</a>
+      <a href="/LigaFantasIA/fantas-ia-v2.html"    class="nav-link "><span class="nav-emoji">🏆</span> Liga FantasIA</a>
+    
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════════
+  ██████████████████████████████████████████████████████████
+       EMPIEZA LA ZONA EDITABLE — CAMBIAR CADA JORNADA
+  ██████████████████████████████████████████████████████████
+  ════════════════════════════════════════════════════════ -->
+    <!-- ────────────────────────────────────────
+       HERO: número de jornada y fecha(s)
+       EDITAR: JORNADA_NUM y FECHA
+  ──────────────────────────────────────── -->
+  <section class="jornada-hero">
+    <div class="eyebrow">⚽ LaLiga EA Sports 2026/2027</div>
+    <h1>JORNADA <span class="num">18</span></h1>
+    <p style="color:var(--muted);font-size:0.95em;margin-top:8px;"> Sabado 2, Domingo 3 y Lunes 4 de Enero de 2027</p>
+  </section>
+
+  <!-- ────────────────────────────────────────
+       PARTIDOS DEL DÍA
+       EDITAR: añadir/quitar .partido-row
+       Añadir .partidos-dia-label para separar
+       días distintos dentro de la misma jornada
+  ──────────────────────────────────────── -->
+  <div class="partidos-wrap">
+    <div class="partidos-card">
+      <div class="partidos-card-header">📅 Partidos de la jornada</div>
+
+      <div class="partidos-dia-label">🔵 Sabado 2 de Enero</div>
+
+
+    <div class="partido-row">
+        <span class="partido-equipos">Rayo vs Atlético</span>
+        <span class="partido-hora">14:00</span>
+      </div>
+      
+      
+      <div class="partido-row">
+        <span class="partido-equipos"> Levante vs Valencia</span>
+        <span class="partido-hora">16:15</span>
+      </div>
+
+      <div class="partido-row">
+        <span class="partido-equipos"> R. Sociedad vs Osasuna</span>
+        <span class="partido-hora">18:30</span>
+      </div>
+
+      <div class="partido-row">
+        <span class="partido-equipos">Espanyol vs Barcelona</span>
+        <span class="partido-hora">21:00</span>
+      </div>
+
+
+      <div class="partidos-dia-label">🔵 Domingo 3 de Enero</div>
+
+
+      <div class="partido-row">
+        <span class="partido-equipos">Villarreal vs Sevilla</span>
+        <span class="partido-hora">14:00</span>
+      </div>
+
+      <div class="partido-row">
+        <span class="partido-equipos">Real Madrid vs Getafe</span>
+        <span class="partido-hora">16:15</span>
+      </div>
+
+
+    <div class="partido-row">
+        <span class="partido-equipos">Racing vs Athletic</span>
+        <span class="partido-hora">18:30</span>
+      </div>
+
+       <div class="partido-row">
+        <span class="partido-equipos"> Málaga vs Elche</span>
+        <span class="partido-hora">18:30</span>
+      </div>
+      
+    <div class="partido-row">
+        <span class="partido-equipos"> Celta vs Deportivo</span>
+        <span class="partido-hora">21:00</span>
+      </div>
+
+      <div class="partidos-dia-label">🔵 Lunes 4 de Enero</div>      
+
+      <div class="partido-row">
+        <span class="partido-equipos">Betis vs Alavés</span>
+        <span class="partido-hora">21:00</span>
+      </div>
+
+    </div>
+  </div>
+  <!-- ────────────────────────────────────────
+       PREDICCIONES DE LAS 3 IAs
+       EDITAR: .pred-match-title → partido
+                .pred-winner     → ganador
+                .pred-prob       → porcentajes
+                .pred-text       → análisis
+       Para EMPATE usar: → Empate
+  ──────────────────────────────────────── -->
+  <section class="section-wrap">
+    <p class="section-label">🤖 PREDICCIONES</p>
+    <p class="section-sub">Lo que dice cada IA antes de que ruede el balón</p>
+
+    <div class="pred-grid">
+
+      <!-- ── CHATGPT ── -->
+      <div class="pred-col chatgpt">
+        <div class="pred-col-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#10a37f;display:inline-block;"></span>
+          CHAT GPT
+        </div>
+        <div class="pred-col-body">
+<div class="pred-match">
+  <div class="pred-match-title">Rayo vs Atlético</div>
+  <div class="pred-winner">Atlético gana</div>
+  <div class="pred-prob">Rayo 19% · Empate 26% · Atlético 55%</div>
+  <div class="pred-text">El Atlético presenta mejores números ofensivos y defensivos que el Rayo. Aunque los rojiblancos han perdido regularidad en las últimas jornadas, su superioridad de plantilla les convierte en favoritos en Vallecas.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Levante vs Valencia</div>
+  <div class="pred-winner">Empate</div>
+  <div class="pred-prob">Levante 32% · Empate 36% · Valencia 32%</div>
+  <div class="pred-text">Derbi valenciano entre dos equipos necesitados de puntos. El Levante tiene mayor capacidad goleadora, pero el Valencia presenta mejores números defensivos. La igualdad y la intensidad del encuentro favorecen el empate.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">R. Sociedad vs Osasuna</div>
+  <div class="pred-winner">R. Sociedad gana</div>
+  <div class="pred-prob">R. Sociedad 53% · Empate 27% · Osasuna 20%</div>
+  <div class="pred-text">La Real Sociedad cuenta con seis puntos de ventaja y mayor capacidad ofensiva. Osasuna está teniendo dificultades para marcar goles y deberá mejorar su rendimiento para conseguir un resultado positivo en Anoeta.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Espanyol vs Barcelona</div>
+  <div class="pred-winner">Barcelona gana</div>
+  <div class="pred-prob">Espanyol 12% · Empate 19% · Barcelona 69%</div>
+  <div class="pred-text">El Barcelona domina el campeonato con 16 victorias en 17 partidos y 68 goles marcados. El Espanyol presenta buenos números defensivos, pero tendrá dificultades para contener el potencial ofensivo azulgrana en el derbi catalán.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Villarreal vs Sevilla</div>
+  <div class="pred-winner">Villarreal gana</div>
+  <div class="pred-prob">Villarreal 41% · Empate 31% · Sevilla 28%</div>
+  <div class="pred-text">El Sevilla está mejor situado en la clasificación y atraviesa una buena dinámica, pero el Villarreal cuenta con mejores números defensivos y la ventaja de jugar en La Cerámica. Se espera un encuentro muy disputado.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Real Madrid vs Getafe</div>
+  <div class="pred-winner">Real Madrid gana</div>
+  <div class="pred-prob">Real Madrid 82% · Empate 13% · Getafe 5%</div>
+  <div class="pred-text">El Real Madrid es claramente favorito ante un Getafe que solamente ha marcado ocho goles en Liga y presenta serias dificultades como visitante. La diferencia de calidad y el factor campo deberían resultar decisivos.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Racing vs Athletic</div>
+  <div class="pred-winner">Athletic gana</div>
+  <div class="pred-prob">Racing 27% · Empate 29% · Athletic 44%</div>
+  <div class="pred-text">El Athletic presenta una defensa considerablemente más sólida que la del Racing. El conjunto cántabro tiene capacidad ofensiva y juega en casa, pero sus problemas defensivos pueden favorecer a los visitantes.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Málaga vs Elche</div>
+  <div class="pred-winner">Elche gana</div>
+  <div class="pred-prob">Málaga 24% · Empate 33% · Elche 43%</div>
+  <div class="pred-text">Duelo directo por la permanencia entre dos equipos que atraviesan una temporada complicada. El Málaga todavía no ha conseguido ganar y presenta peores números defensivos, lo que concede una ligera ventaja al Elche.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Celta vs Deportivo</div>
+  <div class="pred-winner">Empate</div>
+  <div class="pred-prob">Celta 32% · Empate 37% · Deportivo 31%</div>
+  <div class="pred-text">El derbi gallego promete máxima igualdad. El Deportivo tiene mejores resultados generales, pero el Celta cuenta con una defensa más sólida y la ventaja de jugar en Balaídos. Ambos equipos acumulan numerosos empates esta temporada.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Betis vs Alavés</div>
+  <div class="pred-winner">Betis gana</div>
+  <div class="pred-prob">Betis 57% · Empate 26% · Alavés 17%</div>
+  <div class="pred-text">El Betis ocupa la cuarta posición y cuenta con diez puntos de ventaja sobre el Alavés. Los verdiblancos están realizando una buena temporada y deberían aprovechar el factor campo para mantenerse en la lucha por los puestos de Champions.</div>
+</div>
+        </div>
+      </div>
+
+
+<!-- ── GEMINI ── -->
+      <div class="pred-col gemini">
+        <div class="pred-col-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#4285f4;display:inline-block;"></span>
+          GEMINI
+        </div>
+        <div class="pred-col-body">
+<!-- Rayo vs Atlético -->
+<div class="pred-match">
+  <div class="pred-match-title">Rayo vs Atlético</div>
+  <div class="pred-winner">Atlético gana</div>
+  <div class="pred-prob">Rayo 22% · Empate 27% · Atlético 51%</div>
+  <div class="pred-text">La solidez defensiva y la eficacia en las áreas del Atlético suelen imponerse en este derbi madrileño pese a la presión de Vallecas.</div>
+</div>
+
+<!-- Levante vs Valencia -->
+<div class="pred-match">
+  <div class="pred-match-title">Levante vs Valencia</div>
+  <div class="pred-winner">Empate</div>
+  <div class="pred-prob">Levante 31% · Empate 35% · Valencia 34%</div>
+  <div class="pred-text">Derbi valenciano de máxima tensión e igualdad en el Ciutat de València donde el rigor táctico equilibrará las fuerzas.</div>
+</div>
+
+<!-- R. Sociedad vs Osasuna -->
+<div class="pred-match">
+  <div class="pred-match-title">R. Sociedad vs Osasuna</div>
+  <div class="pred-winner">R. Sociedad gana</div>
+  <div class="pred-prob">R. Sociedad 52% · Empate 27% · Osasuna 21%</div>
+  <div class="pred-text">El control de la posesión y el dinamismo en Anoeta otorgan ventaja al conjunto donostiarra frente a un Osasuna combativo.</div>
+</div>
+
+<!-- Espanyol vs Barcelona -->
+<div class="pred-match">
+  <div class="pred-match-title">Espanyol vs Barcelona</div>
+  <div class="pred-winner">Barcelona gana</div>
+  <div class="pred-prob">Espanyol 15% · Empate 21% · Barcelona 64%</div>
+  <div class="pred-text">En el derbi catalán, el volumen ofensivo y la calidad individual del Barcelona parten como claros favoritos en el RCDE Stadium.</div>
+</div>
+
+<!-- Villarreal vs Sevilla -->
+<div class="pred-match">
+  <div class="pred-match-title">Villarreal vs Sevilla</div>
+  <div class="pred-winner">Villarreal gana</div>
+  <div class="pred-prob">Villarreal 48% · Empate 27% · Sevilla 25%</div>
+  <div class="pred-text">La fluidez asociativa y la pegada en transición del Villarreal en La Cerámica le dan ventaja ante un Sevilla exigido.</div>
+</div>
+
+<!-- Real Madrid vs Getafe -->
+<div class="pred-match">
+  <div class="pred-match-title">Real Madrid vs Getafe</div>
+  <div class="pred-winner">Real Madrid gana</div>
+  <div class="pred-prob">Real Madrid 72% · Empate 18% · Getafe 10%</div>
+  <div class="pred-text">El potencial en ataque del Real Madrid en el Santiago Bernabéu buscará derribar el ordenado bloque defensivo del Getafe.</div>
+</div>
+
+<!-- Racing vs Athletic -->
+<div class="pred-match">
+  <div class="pred-match-title">Racing vs Athletic</div>
+  <div class="pred-winner">Athletic gana</div>
+  <div class="pred-prob">Racing 22% · Empate 28% · Athletic 50%</div>
+  <div class="pred-text">El despliegue físico y la velocidad por bandas del Athletic inclinan el pronóstico a su favor en la visita a El Sardinero.</div>
+</div>
+
+<!-- Málaga vs Elche -->
+<div class="pred-match">
+  <div class="pred-match-title">Málaga vs Elche</div>
+  <div class="pred-winner">Empate</div>
+  <div class="pred-prob">Málaga 35% · Empate 36% · Elche 29%</div>
+  <div class="pred-text">Choque muy nivelado en La Rosaleda entre dos equipos con estructuras sólidas y pocas concesiones en defensa.</div>
+</div>
+
+<!-- Celta vs Deportivo -->
+<div class="pred-match">
+  <div class="pred-match-title">Celta vs Deportivo</div>
+  <div class="pred-winner">Celta gana</div>
+  <div class="pred-prob">Celta 48% · Empate 28% · Deportivo 24%</div>
+  <div class="pred-text">O Noso Derbi llega con alta intensidad en Balaídos, donde la propuesta combinativa y el factor campo favorecen ligeramente al Celta.</div>
+</div>
+
+<!-- Betis vs Alavés -->
+<div class="pred-match">
+  <div class="pred-match-title">Betis vs Alavés</div>
+  <div class="pred-winner">Betis gana</div>
+  <div class="pred-prob">Betis 54% · Empate 26% · Alavés 20%</div>
+  <div class="pred-text">La creatividad en tres cuartos de campo y el empuje del Benito Villamarín posicionan al Betis como favorito frente al bloque babazorro.</div>
+</div>   </div>
+      </div>
+
+      <!-- ── COPILOT ── -->
+      <div class="pred-col copilot">
+        <div class="pred-col-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#7c3aed;display:inline-block;"></span>
+          COPILOT
+        </div>
+        <div class="pred-col-body">
+<div class="pred-match">
+  <div class="pred-match-title">Rayo vs Atlético</div>
+  <div class="pred-winner">Atlético gana</div>
+  <div class="pred-prob">Rayo 27% · Empate 30% · Atlético 43%</div>
+  <div class="pred-text">El Atlético parte con ventaja por su mayor calidad ofensiva y solidez defensiva, aunque la intensidad del Rayo en Vallecas puede complicar el encuentro.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Levante vs Valencia</div>
+  <div class="pred-winner">Empate</div>
+  <div class="pred-prob">Levante 33% · Empate 35% · Valencia 32%</div>
+  <div class="pred-text">Derbi valenciano muy equilibrado. El Levante cuenta con el factor campo, mientras que el Valencia dispone de argumentos para competir por la victoria.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Real Sociedad vs Osasuna</div>
+  <div class="pred-winner">Real Sociedad gana</div>
+  <div class="pred-prob">Real Sociedad 49% · Empate 29% · Osasuna 22%</div>
+  <div class="pred-text">La Real Sociedad parte como favorita por su capacidad ofensiva y el factor campo, aunque Osasuna puede plantear un encuentro muy disputado.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Espanyol vs Barcelona</div>
+  <div class="pred-winner">Barcelona gana</div>
+  <div class="pred-prob">Espanyol 18% · Empate 24% · Barcelona 58%</div>
+  <div class="pred-text">El Barcelona presenta una clara superioridad ofensiva y mayor calidad individual, aunque la intensidad del derbi puede equilibrar el enfrentamiento.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Villarreal vs Sevilla</div>
+  <div class="pred-winner">Villarreal gana</div>
+  <div class="pred-prob">Villarreal 55% · Empate 26% · Sevilla 19%</div>
+  <div class="pred-text">El Villarreal parte con ventaja gracias a su potencial ofensivo y fortaleza como local frente a un Sevilla que deberá mejorar su rendimiento defensivo.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Real Madrid vs Getafe</div>
+  <div class="pred-winner">Real Madrid gana</div>
+  <div class="pred-prob">Real Madrid 70% · Empate 19% · Getafe 11%</div>
+  <div class="pred-text">El Real Madrid es claramente favorito por su capacidad goleadora y superioridad individual, aunque el orden defensivo del Getafe puede dificultar el partido.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Racing vs Athletic</div>
+  <div class="pred-winner">Athletic gana</div>
+  <div class="pred-prob">Racing 28% · Empate 31% · Athletic 41%</div>
+  <div class="pred-text">El Athletic dispone de mayor experiencia y calidad competitiva, pero el Racing puede aprovechar el apoyo de El Sardinero para complicar el encuentro.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Málaga vs Elche</div>
+  <div class="pred-winner">Empate</div>
+  <div class="pred-prob">Málaga 34% · Empate 36% · Elche 30%</div>
+  <div class="pred-text">Encuentro muy igualado entre dos equipos que necesitan aprovechar sus oportunidades. El factor campo favorece ligeramente al Málaga, pero el empate parece una opción probable.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Celta vs Deportivo</div>
+  <div class="pred-winner">Celta gana</div>
+  <div class="pred-prob">Celta 52% · Empate 28% · Deportivo 20%</div>
+  <div class="pred-text">El Celta parte como favorito en el derbi gallego por su mayor experiencia reciente en Primera y el apoyo de Balaídos, aunque el Deportivo puede ofrecer resistencia.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Betis vs Alavés</div>
+  <div class="pred-winner">Betis gana</div>
+  <div class="pred-prob">Betis 56% · Empate 27% · Alavés 17%</div>
+  <div class="pred-text">El Betis cuenta con mayor capacidad ofensiva y calidad técnica. Su fortaleza como local debería marcar diferencias frente a un Alavés que necesitará mantener el orden defensivo.</div>
+</div>
+        </div>
+        </div>
+      </div>
+
+    </div><!-- /pred-grid -->
+  </section>
+
+  <!-- ────────────────────────────────────────
+       CONCLUSIÓN ANTES DE JUGAR
+       EDITAR: texto libre
+  ──────────────────────────────────────── -->
+  <section class="section-wrap" style="padding-top:0;">
+    <p class="section-label">📝 CONCLUSIÓN INICIAL</p>
+    <p class="section-sub">Lo que esperamos antes del pitido inicial</p>
+    <div class="conclusion-card">
+     <p><strong style="color:#10a37f;">ChatGPT</strong> apuesta esta jornada por Atlético, Real Sociedad, Barcelona, Villarreal, Real Madrid, Athletic, Elche, betis y los empates de Levante vs Valencia y de Celta vs Deportivo.</p>
+      <p><strong style="color:#4285f4;">Gemini</strong> apuesta esta jornada por Atlético, Real Sociedad, Barcelona, Villarreal, Real Madrid, Athletic, Celta, Betis y da como empates el Levante vs Valencia y el Málaga vs Elche.</p>
+      <p><strong style="color:#7c3aed;">Copilot</strong> apuesta esta jornada por Atlético, Real Sociedad, Barcelona, Villarreal, Real Madrid, Athletic, Celta, Betis y da como empates el Levante vs Valencia y el Málaga vs Elche.</p>
+<p>Gemini y Copilot coinciden en sus predicciones, veremos si ganan.<br></p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ────────────────────────────────────────
+       RESULTADOS
+       EDITAR: scores en .col-total
+       Añadir class="winner" al ganador
+       Añadir class="draw" a ambos en empate
+       Cambiar .result-card-venue con el estadio
+  ──────────────────────────────────────── -->
+  <section class="section-wrap">
+    <p class="section-label">🏆 RESULTADOS</p>
+    <p class="section-sub">Lo que pasó de verdad sobre el césped</p>
+
+    <div class="results-grid">
+
+      <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Rayo </td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Atlético</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+      <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Levante </td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Valencia</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+      <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>R. Sociedad </td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Osasuna</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+      <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Espanyol </td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Barcelona</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+      <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Villarreal </td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Sevilla</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+
+      <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr class="draw"><td>Real Madrid </td><td class="col-total">0</td></tr>
+            <tr class="draw"><td>Getafe</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+            <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Racing</td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Athletic</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+            <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Málaga</td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Elche</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+      <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Celta </td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Deportivo </td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+
+            <div class="result-card">
+        <table class="score-table">
+          <thead><tr><th>Equipo</th><th class="col-total">GOL</th></tr></thead>
+          <tbody>
+            <tr><td>Betis</td><td class="col-total">0</td></tr>
+            <tr class="winner"><td>Alavés</td><td class="col-total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="result-card-note">Próximo</div>
+      </div>
+    </div><!-- /results-grid -->
+  </section>
+
+  <!-- ────────────────────────────────────────
+       ACIERTOS
+       EDITAR: número en .score-chip-num
+  ──────────────────────────────────────── -->
+  <section class="section-wrap" style="padding-top:0;">
+    <p class="section-label" style="margin-bottom:14px;">📊 ACIERTOS DE ESTA JORNADA</p>
+    <div class="score-banner">
+      <div class="score-chip">
+        <div class="score-chip-dot chatgpt"></div>
+        <div><div class="score-chip-name">Chat GPT</div></div>
+        <div class="score-chip-num">0<span>/10</span></div>
+      </div>
+      <div class="score-chip">
+        <div class="score-chip-dot gemini"></div>
+        <div><div class="score-chip-name">Gemini</div></div>
+        <div class="score-chip-num">0<span>/10</span></div>
+      </div>
+      <div class="score-chip">
+        <div class="score-chip-dot copilot"></div>
+        <div><div class="score-chip-name">Copilot</div></div>
+        <div class="score-chip-num">0<span>/10</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────
+       CONCLUSIÓN FINAL
+       EDITAR: texto libre
+  ──────────────────────────────────────── -->
+  <section class="section-wrap" style="padding-top:0;">
+    <p class="section-label">📝 CONCLUSIÓN FINAL</p>
+    <p class="section-sub">Decimo septima jornada</p>
+    <div class="conclusion-card">
+      <p><strong style="color:#10a37f;">ChatGPT </strong> acierta con </p>
+      <p><strong style="color:#4285f4;">Gemini</strong> acierta con </p>
+      <p><strong style="color:#7c3aed;">Copilot</strong>acierta con </p>
+<p> </p>
+      <p style="margin-top:12px;"></p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+  ██████████████████████████████████████████████████████████
+       FIN DE LA ZONA EDITABLE
+  ██████████████████████████████████████████████████████████
+  ════════════════════════════════════════════════════════ -->
+
+  <section class="section-wrap" style="padding-top:0;padding-bottom:24px;">
+    <a href="../LigaEsports.html" class="back-link">← Volver a Liga EA Sports</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Uno X Dos IA · Predicciones generadas por inteligencia artificial con fines informativos y de entretenimiento.</p>
+    <p style="margin-top:5px;">Este sitio no fomenta las apuestas. Juega con responsabilidad. · <a href="mailto:unoxdosia@gmail.com">Contacto</a></p>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navMenu').classList.toggle('open');
+    }
+    document.addEventListener('click', function(e) {
+      const nav = document.querySelector('nav');
+      if (!nav.contains(e.target)) {
+        document.getElementById('navMenu').classList.remove('open');
+      }
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
