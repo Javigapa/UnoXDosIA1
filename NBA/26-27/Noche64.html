@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-90WQKBTXN3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-90WQKBTXN3');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Predicciones deportivas generadas por IA, ¿Que IA es mejor?"/>
+
+  <!-- ═══════════════════════════════════════════════
+       EDITAR: Número de jornada en el título
+  ═══════════════════════════════════════════════ -->
+  <title>Predicciones Noche 64 · Uno X Dos IA</title>
+
+  <link rel="icon" href="/Imagenes/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─────────────────────────────────────────────
+       VARIABLES GLOBALES (igual que index.html)
+    ───────────────────────────────────────────── */
+    :root {
+      --navy:        #0c1820;
+      --navy2:       #111f30;
+      --accent:      #00c896;
+      --accent-dark: #00a87d;
+      --gold:        #f0c040;
+      --text:        #e8ecf0;
+      --muted:       #8fa3b8;
+      --card-bg:     rgba(13,22,35,0.78);
+      --card-border: rgba(255,255,255,0.10);
+      --radius:      12px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Outfit', sans-serif;
+
+      /* Colores por IA */
+      --chatgpt: #10a37f;
+      --gemini:  #4285f4;
+      --copilot: #7c3aed;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Fondo cancha de baloncesto */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      /* Tablones de parqué horizontales */
+      background-image:
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 28px,
+          rgba(0,0,0,0.18) 28px,
+          rgba(0,0,0,0.18) 30px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 120px,
+          rgba(0,0,0,0.06) 120px,
+          rgba(0,0,0,0.06) 122px
+        ),
+        linear-gradient(
+          160deg,
+          #e8893a 0%,
+          #f0954a 25%,
+          #e88535 50%,
+          #df7e2e 75%,
+          #d97828 100%
+        );
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+    }
+
+    /* ─────────────────────────────────────────────
+       HEADER (idéntico al resto del sitio)
+    ───────────────────────────────────────────── */
+    header {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(180deg,rgba(13,27,42,0.98),rgba(13,27,42,0.85));
+      border-bottom: 1px solid rgba(0,200,150,0.2);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ─────────────────────────────────────────────
+       NAV (idéntico al resto del sitio)
+    ───────────────────────────────────────────── */
+    nav {
+      background: rgba(19,34,56,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 8px 20px;
+      position: relative;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-hamburger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 1em;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background 0.2s;
+    }
+    .nav-hamburger:hover { background: rgba(255,255,255,0.12); }
+    .ham-icon { font-size: 1.3em; }
+    .ham-label { letter-spacing: 0.5px; }
+
+    .nav-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      background: rgba(13,27,42,0.98);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 8px;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 220px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      z-index: 200;
+    }
+    .nav-menu.open { display: flex; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 0.92em;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    .nav-link.active {
+      color: var(--accent);
+      background: rgba(0,200,150,0.1);
+      border-color: rgba(0,200,150,0.25);
+    }
+    .nav-emoji { font-size: 1.1em; }
+
+    /* ─────────────────────────────────────────────
+       HERO DE JORNADA
+    ───────────────────────────────────────────── */
+    .jornada-hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 48px 24px 32px;
+    }
+
+    .jornada-hero .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,200,150,0.1);
+      border: 1px solid rgba(0,200,150,0.25);
+      border-radius: 50px;
+      padding: 5px 16px;
+      font-size: 0.75em;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .jornada-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8em, 7vw, 5em);
+      letter-spacing: 3px;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .jornada-hero h1 .num {
+      color: var(--accent);
+    }
+
+    /* ─────────────────────────────────────────────
+       PARTIDOS DEL DÍA
+    ───────────────────────────────────────────── */
+    .partidos-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+    }
+
+    .partidos-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .partidos-card-header {
+      background: rgba(0,200,150,0.08);
+      border-bottom: 1px solid rgba(0,200,150,0.15);
+      padding: 14px 20px;
+      font-family: var(--font-display);
+      font-size: 1.3em;
+      letter-spacing: 2px;
+      color: var(--accent);
+    }
+
+    .partido-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      gap: 12px;
+    }
+    .partido-row:last-child { border-bottom: none; }
+
+    .partido-equipos {
+      font-weight: 600;
+      font-size: 0.95em;
+      color: #fff;
+    }
+
+    .partido-hora {
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    /* ─────────────────────────────────────────────
+       SECCIÓN PREDICCIONES
+    ───────────────────────────────────────────── */
+    .section-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 1.6em;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.88em;
+      margin-bottom: 22px;
+    }
+
+    /* Las 3 columnas de predicciones */
+    .pred-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) { .pred-grid { grid-template-columns: 1fr; } }
+
+    .pred-col {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pred-col-header {
+      padding: 14px 18px;
+      font-family: var(--font-display);
+      font-size: 1.3em;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pred-col.chatgpt .pred-col-header { background: rgba(16,163,127,0.12); color: #10a37f; border-bottom: 1px solid rgba(16,163,127,0.2); }
+    .pred-col.gemini  .pred-col-header { background: rgba(66,133,244,0.12); color: #4285f4; border-bottom: 1px solid rgba(66,133,244,0.2); }
+    .pred-col.copilot .pred-col-header { background: rgba(124,58,237,0.12); color: #7c3aed; border-bottom: 1px solid rgba(124,58,237,0.2); }
+
+    .pred-col-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Cada partido dentro de la predicción */
+    .pred-match {
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .pred-match:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .pred-match-title {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .pred-winner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.95em;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .pred-winner::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .pred-prob {
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .pred-text {
+      font-size: 0.83em;
+      color: #b0c0d0;
+      line-height: 1.55;
+    }
+
+    /* ─────────────────────────────────────────────
+       CONCLUSIÓN PRE-PARTIDO
+    ───────────────────────────────────────────── */
+    .conclusion-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      font-size: 0.92em;
+      line-height: 1.7;
+      color: #c8d8e8;
+    }
+
+    .conclusion-card p + p { margin-top: 10px; }
+
+    /* ─────────────────────────────────────────────
+       RESULTADOS
+    ───────────────────────────────────────────── */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 700px) { .results-grid { grid-template-columns: 1fr; } }
+
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .result-card-venue {
+      font-size: 0.72em;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 10px 16px 0;
+    }
+
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+    }
+
+    .score-table thead tr {
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .score-table th {
+      padding: 9px 10px;
+      font-size: 0.75em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .score-table th:first-child { text-align: left; padding-left: 16px; }
+
+    .score-table td {
+      padding: 11px 10px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      color: var(--text);
+      font-weight: 500;
+    }
+    .score-table td:first-child {
+      text-align: left;
+      padding-left: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Columna total */
+    .score-table .col-total {
+      font-family: var(--font-display);
+      font-size: 1.25em;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* Fila ganadora */
+    .score-table tr.winner td { background: rgba(0,200,150,0.06); }
+    .score-table tr.winner td:first-child { color: var(--accent); }
+
+    .result-card-note {
+      font-size: 0.75em;
+      color: var(--muted);
+      padding: 8px 16px 12px;
+      font-style: italic;
+    }
+
+    /* ─────────────────────────────────────────────
+       MARCADOR DE ACIERTOS
+    ───────────────────────────────────────────── */
+    .score-banner {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .score-chip {
+      flex: 1;
+      min-width: 140px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .score-chip-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .score-chip-dot.chatgpt { background: #10a37f; }
+    .score-chip-dot.gemini  { background: #4285f4; }
+    .score-chip-dot.copilot { background: #7c3aed; }
+
+    .score-chip-name {
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .score-chip-num {
+      font-family: var(--font-display);
+      font-size: 2em;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-left: auto;
+    }
+
+    .score-chip-num span {
+      font-size: 0.5em;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    /* ─────────────────────────────────────────────
+       DIVISOR DE SECCIÓN
+    ───────────────────────────────────────────── */
+    .divider {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* ─────────────────────────────────────────────
+       VOLVER LINK
+    ───────────────────────────────────────────── */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88em;
+      transition: gap 0.2s;
+    }
+    .back-link:hover { gap: 12px; }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: rgba(13,27,42,0.9);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78em;
+      color: var(--muted);
+      margin-top: 40px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE GENERAL
+    ───────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .jornada-hero { padding: 32px 16px 24px; }
+      .section-wrap, .partidos-wrap { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       HEADER (no tocar)
+  ════════════════════════════════════════ -->
+  <header>
+    <a href="../index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+      <div style="width:42px;height:42px;background:linear-gradient(135deg,#00c896,#00a87d);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3em;box-shadow:0 0 18px rgba(0,200,150,0.3);">⚽</div>
+      <div>
+        <span style="display:block;font-family:'Bebas Neue',sans-serif;font-size:1.5em;letter-spacing:2px;color:#fff;line-height:1;">UNO X DOS IA</span>
+        <small style="font-size:0.6em;color:#00c896;letter-spacing:1px;font-weight:500;">PREDICCIONES CON INTELIGENCIA ARTIFICIAL</small>
+      </div>
+    </a>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       NAV (no tocar)
+  ════════════════════════════════════════ -->
+  <nav aria-label="Navegación principal">
+    <button class="nav-hamburger" onclick="toggleNav()" aria-label="Abrir menú">
+      <span class="ham-icon">☰</span>
+      <span class="ham-label">Secciones</span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="../../index.html"       class="nav-link"><span class="nav-emoji">🏠</span> Inicio</a>
+      <a href="../../ACB.html"         class="nav-link"><span class="nav-emoji">🏀</span> Liga ACB</a>
+      <a href="../../NBA.html"         class="nav-link active"><span class="nav-emoji">🏀</span> NBA</a>
+      <a href="../../LigaEsports.html" class="nav-link"><span class="nav-emoji">⚽</span> Liga EA Sports</a>
+      <a href="../../Hypermotion.html" class="nav-link"><span class="nav-emoji">📈</span> Liga Hypermotion</a>
+      <a href="../../Loterias.html"    class="nav-link"><span class="nav-emoji">🎲</span> Loterías</a>
+    
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════════
+  ██████████████████████████████████████████████████████████
+       EMPIEZA LA ZONA EDITABLE — CAMBIAR CADA DÍA
+  ██████████████████████████████████████████████████████████
+  ════════════════════════════════════════════════════════ -->
+
+  <!-- ────────────────────────────────────────
+       HERO: número de noche y fecha
+       EDITAR: NOCHE_NUM y FECHA
+  ──────────────────────────────────────── -->
+  <section class="jornada-hero">
+    <div class="eyebrow">🏀 Temporada 2026/2027</div>
+    <h1>NOCHE <span class="num">64</span></h1>
+  </section>
+
+  <!-- ────────────────────────────────────────
+       PARTIDOS DEL DÍA
+       EDITAR: añadir/quitar .partido-row
+       Formato: Equipo A vs. Equipo B | hora
+  ──────────────────────────────────────── -->
+  <div class="partidos-wrap">
+  <div class="partidos-card">
+  <div class="partidos-card-header">📅 Partidos de hoy</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Oklahoma City Thunder vs. Houston Rockets</span>
+  <span class="partido-hora">21:30</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Washington Wizards vs. Cleveland Cavaliers</span>
+  <span class="partido-hora">00:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Charlotte Hornets vs. Miami Heat</span>
+  <span class="partido-hora">00:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Brooklyn Nets vs. New York Knicks</span>
+  <span class="partido-hora">00:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Milwaukee Bucks vs. Orlando Magic</span>
+  <span class="partido-hora">00:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Utah Jazz vs. Sacramento Kings</span>
+  <span class="partido-hora">00:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Portland Trail Blazers vs. Detroit Pistons</span>
+  <span class="partido-hora">01:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Atlanta Hawks vs. San Antonio Spurs</span>
+  <span class="partido-hora">01:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Indiana Pacers vs. Denver Nuggets</span>
+  <span class="partido-hora">02:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Minnesota Timberwolves vs. Golden State Warriors</span>
+  <span class="partido-hora">02:30</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Philadelphia 76ers vs. Los Angeles Clippers</span>
+  <span class="partido-hora">03:00</span>
+</div>
+
+<div class="partido-row">
+  <span class="partido-equipos">Memphis Grizzlies vs. Los Angeles Lakers</span>
+  <span class="partido-hora">03:00</span>
+</div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────
+       PREDICCIONES DE LAS 3 IAs
+       EDITAR: para cada IA, copiar/pegar el
+       bloque .pred-match y rellenarlo.
+       .pred-match-title → "Equipo A vs Equipo B"
+       .pred-winner      → equipo ganador
+       .pred-prob        → probabilidades
+       .pred-text        → análisis breve
+  ──────────────────────────────────────── -->
+  <section class="section-wrap">
+    <p class="section-label">🤖 PREDICCIONES</p>
+    <p class="section-sub">Lo que dice cada IA antes de que ruede el balón</p>
+
+    <div class="pred-grid">
+
+      <!-- ── CHATGPT ── -->
+      <div class="pred-col chatgpt">
+        <div class="pred-col-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#10a37f;display:inline-block;"></span>
+          CHAT GPT
+        </div>
+        <div class="pred-col-body">
+<div class="pred-match">
+  <div class="pred-match-title">Oklahoma City Thunder vs. Houston Rockets</div>
+  <div class="pred-winner">Houston Rockets gana</div>
+  <div class="pred-prob">Oklahoma City Thunder 29% · Houston Rockets 71%</div>
+  <div class="pred-text">Houston presenta un balance de 22 victorias y 8 derrotas y destaca por su excelente rendimiento ofensivo. Oklahoma City acumula 14 derrotas y presenta problemas de disponibilidad en su plantilla. La superioridad estadística de los Rockets y el factor cancha les convierten en claros favoritos.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Washington Wizards vs. Cleveland Cavaliers</div>
+  <div class="pred-winner">Cleveland Cavaliers gana</div>
+  <div class="pred-prob">Washington Wizards 32% · Cleveland Cavaliers 68%</div>
+  <div class="pred-text">Cleveland viene de superar precisamente a Washington por 125-112 en su último enfrentamiento directo. Los Wizards necesitarán mejorar su rendimiento defensivo para evitar otra derrota. El factor cancha y el mayor potencial ofensivo de los Cavaliers inclinan el pronóstico a su favor.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Charlotte Hornets vs. Miami Heat</div>
+  <div class="pred-winner">Miami Heat gana</div>
+  <div class="pred-prob">Charlotte Hornets 31% · Miami Heat 69%</div>
+  <div class="pred-text">Charlotte ha demostrado una importante mejoría tras derrotar a Orlando por 129-114. Miami necesita recuperar sensaciones después de su contundente derrota ante Chicago. El factor cancha y el menor descanso previsto de los Hornets conceden ventaja a los Heat.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Brooklyn Nets vs. New York Knicks</div>
+  <div class="pred-winner">New York Knicks gana</div>
+  <div class="pred-prob">Brooklyn Nets 38% · New York Knicks 62%</div>
+  <div class="pred-text">Derbi neoyorquino entre dos equipos que buscan mejorar su regularidad. Los Knicks han mostrado dificultades recientemente, mientras que Brooklyn estuvo cerca de sorprender a San Antonio. La ventaja de jugar en el Madison Square Garden concede el favoritismo al conjunto local.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Milwaukee Bucks vs. Orlando Magic</div>
+  <div class="pred-winner">Orlando Magic gana</div>
+  <div class="pred-prob">Milwaukee Bucks 23% · Orlando Magic 77%</div>
+  <div class="pred-text">Milwaukee atraviesa una complicada temporada con solamente cinco victorias y 27 derrotas. Orlando dispone de una buena oportunidad para sumar un triunfo ante su afición. La diferencia de rendimiento entre ambos equipos convierte a los Magic en claros favoritos.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Utah Jazz vs. Sacramento Kings</div>
+  <div class="pred-winner">Utah Jazz gana</div>
+  <div class="pred-prob">Utah Jazz 55% · Sacramento Kings 45%</div>
+  <div class="pred-text">Encuentro bastante igualado entre dos equipos necesitados de victorias. Utah sorprendió recientemente a los Knicks por 127-114, mientras que Sacramento perdió ante Dallas por 117-111. Los Jazz parten con una ligera ventaja, aunque el factor cancha mantiene las opciones de los Kings.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Portland Trail Blazers vs. Detroit Pistons</div>
+  <div class="pred-winner">Detroit Pistons gana</div>
+  <div class="pred-prob">Portland Trail Blazers 43% · Detroit Pistons 57%</div>
+  <div class="pred-text">Detroit ha demostrado su capacidad competitiva tras superar a Oklahoma City por 127-117, aunque posteriormente perdió ante Atlanta. Portland estuvo cerca de derrotar a Boston y puede plantear un encuentro complicado. El factor cancha concede un ligero favoritismo a los Pistons.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Atlanta Hawks vs. San Antonio Spurs</div>
+  <div class="pred-winner">San Antonio Spurs gana</div>
+  <div class="pred-prob">Atlanta Hawks 21% · San Antonio Spurs 79%</div>
+  <div class="pred-text">San Antonio lideraba la NBA antes de la jornada navideña con 26 victorias y 6 derrotas. Atlanta viene de conseguir una contundente victoria ante Detroit, pero afrontará una complicada visita a Texas. La superioridad colectiva de los Spurs y el dominio interior de Victor Wembanyama favorecen al conjunto local.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Indiana Pacers vs. Denver Nuggets</div>
+  <div class="pred-winner">Denver Nuggets gana</div>
+  <div class="pred-prob">Indiana Pacers 33% · Denver Nuggets 67%</div>
+  <div class="pred-text">Denver ha mostrado un excelente potencial ofensivo en sus recientes victorias frente a los Clippers y los Lakers. Indiana también llega con buenas sensaciones tras superar a Phoenix por 111-82. Sin embargo, la capacidad de Nikola Jokic para controlar el encuentro y el factor cancha favorecen a los Nuggets.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Minnesota Timberwolves vs. Golden State Warriors</div>
+  <div class="pred-winner">Minnesota Timberwolves gana</div>
+  <div class="pred-prob">Minnesota Timberwolves 62% · Golden State Warriors 38%</div>
+  <div class="pred-text">Minnesota presenta mejores registros durante la temporada y viene de superar a Milwaukee por 104-96. Golden State ha sufrido recientes derrotas frente a Dallas y los Clippers. La mayor regularidad de los Timberwolves les concede ventaja pese a disputar el encuentro fuera de casa.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Philadelphia 76ers vs. Los Angeles Clippers</div>
+  <div class="pred-winner">Philadelphia 76ers gana</div>
+  <div class="pred-prob">Philadelphia 76ers 65% · Los Angeles Clippers 35%</div>
+  <div class="pred-text">Philadelphia buscará recuperar sensaciones después de su derrota ante Houston por 124-97. Los Clippers consiguieron una importante victoria frente a Golden State, aunque anteriormente perdieron de forma contundente ante Denver. El mayor potencial colectivo de los 76ers les convierte en favoritos.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Memphis Grizzlies vs. Los Angeles Lakers</div>
+  <div class="pred-winner">Los Angeles Lakers gana</div>
+  <div class="pred-prob">Memphis Grizzlies 40% · Los Angeles Lakers 60%</div>
+  <div class="pred-text">Uno de los encuentros más atractivos de la jornada. Memphis viene de demostrar su enorme capacidad anotadora tras superar a Toronto por 141-104. Los Lakers buscarán imponer su potencial ofensivo ante su afición y aprovechar el menor descanso previsto de los Grizzlies. Ligero favoritismo para el conjunto angelino.</div>
+</div>
+        </div>
+      </div>
+
+      <!-- ── GEMINI ── -->
+      <div class="pred-col gemini">
+        <div class="pred-col-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#4285f4;display:inline-block;"></span>
+          GEMINI
+        </div>
+        <div class="pred-col-body">
+<div class="pred-match">
+  <div class="pred-match-title">Oklahoma City Thunder vs. Houston Rockets</div>
+  <div class="pred-winner">Houston Rockets gana</div>
+  <div class="pred-prob">Oklahoma City Thunder 31% · Houston Rockets 69%</div>
+  <div class="pred-text">Houston se mantiene firme en la zona alta de la Conferencia Oeste (21-7) respaldado por una de las ofensivas más eficaces de la liga (118.5 puntos por encuentro), su sobresaliente fortaleza en el Toyota Center y el liderazgo de Alperen Sengun y Kevin Durant. Oklahoma City (14-13) sostiene su competitividad gracias a su rigor defensivo (110.7 puntos permitidos) y el talento de Shai Gilgeous-Alexander, pero llega con menor profundidad interior para contener el ritmo anotador de los Rockets.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Washington Wizards vs. Cleveland Cavaliers</div>
+  <div class="pred-winner">Cleveland Cavaliers gana</div>
+  <div class="pred-prob">Washington Wizards 41% · Cleveland Cavaliers 59%</div>
+  <div class="pred-text">Enfrentamiento entre dos conjuntos de la parte baja de la Conferencia Este donde Cleveland (11-17) parte con ventaja en el Rocket Arena apoyado en su mayor capacidad anotadora (115.1 PPG frente a 109.0 de su rival) y la jerarquía exterior de Donovan Mitchell. Washington (10-18) atraviesa una racha irregular lejos de la capital y presenta concesiones defensivas constantes (115.5 puntos encajados) que dificultan sus opciones de dar la sorpresa.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Charlotte Hornets vs. Miami Heat</div>
+  <div class="pred-winner">Miami Heat gana</div>
+  <div class="pred-prob">Charlotte Hornets 22% · Miami Heat 78%</div>
+  <div class="pred-text">Miami ocupa la zona de podio de la Conferencia Este (18-9) impulsado por una notable solvencia en el Kaseya Center y el ataque más productivo de toda la competición con 118.4 puntos por partido liderado por Giannis Antetokounmpo. Charlotte (9-18) presenta el registro ofensivo más limitado de la NBA (103.8 PPG) y un pobre balance como visitante, un contraste demasiado amplio ante la pegada de los Heat.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Brooklyn Nets vs. New York Knicks</div>
+  <div class="pred-winner">New York Knicks gana</div>
+  <div class="pred-prob">Brooklyn Nets 27% · New York Knicks 73%</div>
+  <div class="pred-text">Los Knicks (15-13) parten como claros favoritos en el Madison Square Garden respaldados por una de las estructuras defensivas más rigurosas del Este (106.6 puntos permitidos por noche) y un mayor control del rebote. Brooklyn (9-18) exhibe fragilidades atrás (116.1 puntos encajados) y un elevado volumen de pérdidas que suelen castigar severamente ante un rival tan disciplinado en media pista.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Milwaukee Bucks vs. Orlando Magic</div>
+  <div class="pred-winner">Orlando Magic gana</div>
+  <div class="pred-prob">Milwaukee Bucks 24% · Orlando Magic 76%</div>
+  <div class="pred-text">Orlando (14-13) mantiene una estructura defensiva muy sólida (108.7 puntos recibidos por encuentro) y un ritmo competitivo notable que le permite imponerse con claridad ante el colista del Este. Milwaukee (5-24) atraviesa una profunda crisis de resultados con apenas un triunfo a domicilio en toda la campaña y la defensa más permeable de toda la NBA al permitir 120.6 puntos por partido.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Utah Jazz vs. Sacramento Kings</div>
+  <div class="pred-winner">Utah Jazz gana</div>
+  <div class="pred-prob">Utah Jazz 54% · Sacramento Kings 46%</div>
+  <div class="pred-text">Duelo entre los dos conjuntos que cierran la clasificación de la Conferencia Oeste (7-22 Utah y 4-22 Sacramento). Aunque ambos arrastran graves fragilidades defensivas (117.4 y 118.1 puntos encajados respectivamente), los Jazz inclinan ligeramente las probabilidades gracias a su mayor capacidad para generar ritmo ofensivo frente a unos Kings que presentan el ataque menos productivo del Oeste (106.8 PPG) y un pobre registro en el Golden 1 Center.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Portland Trail Blazers vs. Detroit Pistons</div>
+  <div class="pred-winner">Detroit Pistons gana</div>
+  <div class="pred-prob">Portland Trail Blazers 43% · Detroit Pistons 57%</div>
+  <div class="pred-text">Choque atractivo entre dos equipos muy competitivos en sus conferencias (17-11 Portland y 16-11 Detroit). Los Pistons inclinan ligeramente las cuotas haciendo valer su fortaleza en el Little Caesars Arena y una defensa de élite que limita a sus rivales a apenas 106.9 puntos por encuentro. Portland exhibe un gran rendimiento a domicilio y dominio en el rebote, pero el rigor físico de Detroit suele marcar el ritmo en casa.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Atlanta Hawks vs. San Antonio Spurs</div>
+  <div class="pred-winner">San Antonio Spurs gana</div>
+  <div class="pred-prob">Atlanta Hawks 29% · San Antonio Spurs 71%</div>
+  <div class="pred-text">San Antonio lidera la Conferencia Oeste (23-6) respaldado por una gran fortaleza en el Frost Bank Center, el mejor diferencial neto de su conferencia (+9.8) y el dominio interior de Victor Wembanyama. Aunque Atlanta (17-10) marcha en la zona alta del Este con un buen ritmo anotador (113.9 PPG), su estructura defensiva concede más espacios de los recomendables para frenar a unos Spurs tan sólidos en ambos lados de la pista.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Indiana Pacers vs. Denver Nuggets</div>
+  <div class="pred-winner">Denver Nuggets gana</div>
+  <div class="pred-prob">Indiana Pacers 35% · Denver Nuggets 65%</div>
+  <div class="pred-text">Denver (14-12) parte como claro favorito en el Ball Arena impulsado por su alta eficiencia ofensiva (115.1 puntos por partido) y la capacidad de Nikola Jokic para controlar el ritmo desde el poste alto. Indiana (11-16) presenta un balance negativo lejos de casa y muestra menor consistencia defensiva (113.6 puntos recibidos) para sostener el intercambio de canastas en la altura de Colorado.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Minnesota Timberwolves vs. Golden State Warriors</div>
+  <div class="pred-winner">Golden State Warriors gana</div>
+  <div class="pred-prob">Minnesota Timberwolves 47% · Golden State Warriors 53%</div>
+  <div class="pred-text">Duelo de máxima igualdad en el Chase Center donde se miden la solvencia global de Minnesota (20-9, cuarto en el Oeste) y la abrumadora fortaleza local de Golden State (10-2 en San Francisco). Aunque los Wolves presentan un mejor diferencial neto (+7.5) apoyado en su defensa (108.5 puntos encajados), el factor cancha y el acierto exterior liderado por Stephen Curry inclinan ligeramente el pronóstico hacia los locales.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Philadelphia 76ers vs. Los Angeles Clippers</div>
+  <div class="pred-winner">Philadelphia 76ers gana</div>
+  <div class="pred-prob">Philadelphia 76ers 76% · Los Angeles Clippers 24%</div>
+  <div class="pred-text">Philadelphia ocupa la segunda plaza de la Conferencia Este (19-9) respaldado por una notable fiabilidad a domicilio y el mejor cuidado de balón de toda la liga (11.5 pérdidas por noche). Los Clippers se hunden en la penúltima posición del Oeste (5-21) sumidos en una racha negativa prolongada y con el ataque más limitado de la parte baja de la conferencia (108.3 PPG), lo que deja muy pocas opciones en el Intuit Dome.</div>
+</div>
+
+<div class="pred-match">
+  <div class="pred-match-title">Memphis Grizzlies vs. Los Angeles Lakers</div>
+  <div class="pred-winner">Los Angeles Lakers gana</div>
+  <div class="pred-prob">Memphis Grizzlies 38% · Los Angeles Lakers 62%</div>
+  <div class="pred-text">Choque de alto nivel en la zona noble de la Conferencia Oeste entre dos aspirantes directos (22-6 los Lakers y 19-10 Memphis). Los angelinos parten como favoritos actuando en el Crypto.com Arena apoyados en su sobresaliente balance como locales (9-3) y una ofensiva muy eficaz (117.7 PPG). Aunque los Grizzlies oponen una defensa muy competitiva (109.7 puntos recibidos) y gran fiabilidad fuera de casa, el momento y la pegada de los Lakers decantan la balanza.</div>
+</div>
+        </div>
+      </div>
+
+      <!-- ── COPILOT ── -->
+      <div class="pred-col copilot">
+        <div class="pred-col-header">
+          <span style="width:10px;height:10px;border-radius:50%;background:#7c3aed;display:inline-block;"></span>
+          COPILOT
+        </div>
+        <div class="pred-col-body">
+<div class="pred-match">
+<div class="pred-match-title">Oklahoma City Thunder vs. Houston Rockets</div>
+<div class="pred-winner">Rockets gana</div>
+<div class="pred-prob">Rockets 69% · Thunder 31%</div>
+<div class="pred-text">Houston llega con un balance de 22-8 frente al 16-14 de Oklahoma City. Las bajas de jugadores importantes como Jalen Williams y Chet Holmgren perjudican a los Thunder. El juego interior de Sengun y el factor cancha convierten a los Rockets en favoritos claros.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Washington Wizards vs. Cleveland Cavaliers</div>
+<div class="pred-winner">Cavaliers gana</div>
+<div class="pred-prob">Cavaliers 71% · Wizards 29%</div>
+<div class="pred-text">Cleveland presenta mayor calidad individual y una plantilla más competitiva. Donovan Mitchell puede marcar diferencias ante unos Wizards que siguen mostrando importantes problemas defensivos. Los Cavaliers deberían aprovechar su condición de locales.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Charlotte Hornets vs. Miami Heat</div>
+<div class="pred-winner">Heat gana</div>
+<div class="pred-prob">Heat 77% · Hornets 23%</div>
+<div class="pred-text">Miami está realizando una temporada claramente superior, con un balance de 20-10 frente al 11-18 de Charlotte. Su mayor capacidad ofensiva y el factor cancha convierten al Heat en uno de los favoritos más sólidos de la jornada.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Brooklyn Nets vs. New York Knicks</div>
+<div class="pred-winner">Knicks gana</div>
+<div class="pred-prob">Knicks 78% · Nets 22%</div>
+<div class="pred-text">New York cuenta con una plantilla más completa y mayor calidad ofensiva. Los Nets están mostrando dificultades para mantener la regularidad, mientras que los Knicks disponen de más recursos defensivos y juegan en casa.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Milwaukee Bucks vs. Orlando Magic</div>
+<div class="pred-winner">Magic gana</div>
+<div class="pred-prob">Magic 74% · Bucks 26%</div>
+<div class="pred-text">Milwaukee atraviesa una temporada muy complicada, con apenas cinco victorias. Orlando presenta una defensa más consistente y un bloque más equilibrado. Los Magic deberían aprovechar su superioridad colectiva jugando como locales.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Utah Jazz vs. Sacramento Kings</div>
+<div class="pred-winner">Jazz gana</div>
+<div class="pred-prob">Jazz 52% · Kings 48%</div>
+<div class="pred-text">Es uno de los encuentros más difíciles de pronosticar. Ambos equipos están mostrando importantes problemas defensivos. Utah llega con un balance ligeramente superior, aunque Sacramento cuenta con el factor cancha. Me inclino por los Jazz por un margen mínimo.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Portland Trail Blazers vs. Detroit Pistons</div>
+<div class="pred-winner">Pistons gana</div>
+<div class="pred-prob">Pistons 52% · Trail Blazers 48%</div>
+<div class="pred-text">Duelo prácticamente igualado entre dos equipos con balances similares. Detroit dispone de una defensa ligeramente más fiable y juega en casa. Portland tiene suficientes recursos ofensivos para ganar, pero concedo una ventaja mínima a los Pistons.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Atlanta Hawks vs. San Antonio Spurs</div>
+<div class="pred-winner">Spurs gana</div>
+<div class="pred-prob">Spurs 73% · Hawks 27%</div>
+<div class="pred-text">San Antonio continúa entre los mejores equipos de la NBA, con un balance de 26-7. El impacto de Victor Wembanyama y su fortaleza defensiva deberían marcar diferencias ante Atlanta. Los Spurs cuentan además con el factor cancha.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Indiana Pacers vs. Denver Nuggets</div>
+<div class="pred-winner">Nuggets gana</div>
+<div class="pred-prob">Nuggets 74% · Pacers 26%</div>
+<div class="pred-text">Denver llega con mejores resultados y una importante ventaja jugando en casa. Nikola Jokic y Jamal Murray ofrecen una combinación ofensiva difícil de defender. Indiana puede competir gracias a su velocidad, pero los Nuggets parten claramente por delante.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Minnesota Timberwolves vs. Golden State Warriors</div>
+<div class="pred-winner">Timberwolves gana</div>
+<div class="pred-prob">Timberwolves 61% · Warriors 39%</div>
+<div class="pred-text">Minnesota está mostrando una mayor regularidad y dispone de una defensa más sólida. Anthony Edwards puede marcar diferencias frente a unos Warriors que cuentan con el factor cancha, pero llegan con peores números colectivos.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Philadelphia 76ers vs. Los Angeles Clippers</div>
+<div class="pred-winner">76ers gana</div>
+<div class="pred-prob">76ers 72% · Clippers 28%</div>
+<div class="pred-text">Philadelphia presenta un balance de 19-11 frente al 6-23 de los Clippers. Tyrese Maxey lidera una plantilla con mayor capacidad anotadora y mejores resultados. Los 76ers parten como favoritos incluso jugando fuera de casa.</div>
+</div>
+
+<div class="pred-match">
+<div class="pred-match-title">Memphis Grizzlies vs. Los Angeles Lakers</div>
+<div class="pred-winner">Lakers gana</div>
+<div class="pred-prob">Lakers 68% · Grizzlies 32%</div>
+<div class="pred-text">Los Lakers están firmando una excelente temporada y cuentan con el liderazgo ofensivo de Luka Doncic. Memphis tiene capacidad para competir, pero la mayor regularidad de Los Ángeles y el factor cancha inclinan el pronóstico hacia los Lakers.</div>
+</div>
+    </div>
+      </div>
+
+    </div><!-- /pred-grid -->
+  </section>
+
+  <!-- ────────────────────────────────────────
+       CONCLUSIÓN ANTES DE JUGAR
+       EDITAR: texto libre
+  ──────────────────────────────────────── -->
+  <section class="section-wrap" style="padding-top:0;">
+    <p class="section-label">📝 CONCLUSIÓN INICIAL</p>
+    <p class="section-sub">Lo que esperamos antes de que empiece la noche</p>
+    <div class="conclusion-card">
+
+La Noche 64 presenta una cartelera de doce partidos con varios enfrentamientos de enorme interés. El duelo más atractivo será el Thunder vs Rockets, con Shai Gilgeous-Alexander y Alperen Sengun liderando a dos equipos que buscan consolidarse entre los mejores del Oeste. También destaca la visita de Atlanta a San Antonio, donde Victor Wembanyama intentará imponer su dominio, y el enfrentamiento entre Nikola Jokic y Pascal Siakam en Denver. En la Costa Oeste, Stephen Curry y los Warriors recibirán a Minnesota, mientras que Luka Doncic buscará liderar a los Lakers frente a Memphis. En el Este sobresalen el derbi neoyorquino entre Nets y Knicks, la visita de Charlotte a Miami y el duelo entre Washington y Cleveland.<br><br>
+
+ChatGPT y Copilot apuestan por Rockets, Cavaliers, Miami, Knicks, Magics, Jazz, Pistons, Spurs, Nuggets, Timberwolves, 76ers y Timberwolves.<br><br>
+
+Gemini apuestan por Rockets, Cavaliers, Miami, Knicks, Magics, Jazz, Pistons, Spurs, Nuggets, Warriors, 76ers y Timberwolves.<br><br>
+
+Coinciden las 3 IAs esta noche en sus predicciones menos Gemini que apuesta por Warriors en vez de Timberwooves como las demás.<br>
+    </div>
+</section>
+
+  <div class="divider"></div>
+
+  <!-- ────────────────────────────────────────
+       RESULTADOS
+       EDITAR: rellenar scores, marcar .winner
+       en la fila del equipo ganador,
+       y cambiar la nota del pabellón.
+       Si hay prórroga, añadir columna TE.
+  ──────────────────────────────────────── -->
+  <section class="section-wrap">
+    <p class="section-label">🏆 RESULTADOS</p>
+    <p class="section-sub">Lo que pasó de verdad</p>
+
+    <div class="results-grid">
+<!-- Partido 1 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Thunder</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Rockets</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 2 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Wizards</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Cavaliers</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 3 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Hornets</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Heat</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 4 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Nets</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Knicks</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 5 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Bucks</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Magic</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 6 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Jazz</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Kings</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 7 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Trail Blazers</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Pistons</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 8 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Hawks</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Spurs</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 9 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Pacers</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Nuggets</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 10 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Timberwolves</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Warriors</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 11 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>76ers</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Clippers</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+
+<!-- Partido 12 -->
+<div class="result-card">
+<table class="score-table">
+<thead><tr><th>Equipo</th><th>1C</th><th>2C</th><th>3C</th><th>4C</th><th class="col-total">T</th></tr></thead>
+<tbody>
+<tr><td>Grizzlies</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+<tr><td>Lakers</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="col-total">0</td></tr>
+</tbody>
+</table>
+<div class="result-card-note">Próximo</div>
+</div>
+      </div>
+
+    </div><!-- /results-grid -->
+  </section>
+
+  <!-- ────────────────────────────────────────
+       MARCADOR DE ACIERTOS
+       EDITAR: el número dentro de .score-chip-num
+       Formato: aciertos / total partidos
+  ──────────────────────────────────────── -->
+  <section class="section-wrap" style="padding-top:0;">
+    <p class="section-label" style="margin-bottom:14px;">📊 ACIERTOS DE ESTA NOCHE</p>
+    <div class="score-banner">
+      <div class="score-chip">
+        <div class="score-chip-dot chatgpt"></div>
+        <div>
+          <div class="score-chip-name">Chat GPT</div>
+        </div>
+        <div class="score-chip-num">0<span>/12</span></div>
+      </div>
+      <div class="score-chip">
+        <div class="score-chip-dot gemini"></div>
+        <div>
+          <div class="score-chip-name">Gemini</div>
+        </div>
+        <div class="score-chip-num">0<span>/12</span></div>
+      </div>
+      <div class="score-chip">
+        <div class="score-chip-dot copilot"></div>
+        <div>
+          <div class="score-chip-name">Copilot</div>
+        </div>
+        <div class="score-chip-num">0<span>/12</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────
+       CONCLUSIÓN FINAL
+       EDITAR: texto libre
+  ──────────────────────────────────────── -->
+  <section class="section-wrap" style="padding-top:0;">
+    <p class="section-label">📝 CONCLUSIÓN FINAL</p>
+    <p class="section-sub">Qué nos dejó la noche</p>
+    <div class="conclusion-card">
+
+Después de jugar.<br><br>
+
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════
+  ██████████████████████████████████████████████████████████
+       FIN DE LA ZONA EDITABLE
+  ██████████████████████████████████████████████████████████
+  ════════════════════════════════════════════════════════ -->
+
+  <!-- Volver -->
+  <section class="section-wrap" style="padding-top:0;padding-bottom:24px;">
+    <a href="/NBA.html" class="back-link">← Volver a NBA</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Uno X Dos IA · Predicciones generadas por inteligencia artificial con fines informativos y de entretenimiento.</p>
+    <p style="margin-top:5px;">Este sitio no fomenta las apuestas. Juega con responsabilidad. · <a href="mailto:unoxdosia@gmail.com">Contacto</a></p>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navMenu').classList.toggle('open');
+    }
+    document.addEventListener('click', function(e) {
+      const nav = document.querySelector('nav');
+      if (!nav.contains(e.target)) {
+        document.getElementById('navMenu').classList.remove('open');
+      }
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
